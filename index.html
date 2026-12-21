@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>РесурсПлан — бронирование</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="logo"><span>RP</span> РесурсПлан</div><div class="top-note">Панель организации <b>●</b></div></header>
+<div class="shell">
+<aside><div class="side-caption">РАБОЧЕЕ ПРОСТРАНСТВО</div>
+<button class="nav selected" data-page="dashboard">Обзор</button>
+<button class="nav" data-page="calendar">Календарь</button>
+<button class="nav" data-page="bookings">Бронирования</button>
+<button class="nav" data-page="manage">Ресурсы</button>
+<div class="side-help"><b>Подсказка</b><p>Перед созданием брони проверьте свободное время ресурса.</p></div>
+</aside>
+<main>
+<section id="dashboard" class="page show">
+<div class="heading"><div><div class="eyebrow">ПАНЕЛЬ УПРАВЛЕНИЯ</div><h1>Добро пожаловать!</h1><p>Здесь можно посмотреть ресурсы и быстро создать бронь.</p></div><button class="accent" data-open="calendar">+ Новая бронь</button></div>
+<div class="metrics"><article><small>Доступно ресурсов</small><strong id="totalResources">0</strong><span>В системе</span></article><article><small>Создано броней</small><strong id="totalBookings">0</strong><span>Всего записей</span></article><article><small>Ближайшая дата</small><strong id="nearest">—</strong><span>По вашим броням</span></article></div>
+<div class="section-head"><div><h2>Наши ресурсы</h2><p>Выберите нужный ресурс</p></div></div><div id="cards" class="cards"></div>
+</section>
+<section id="calendar" class="page">
+<div class="heading"><div><div class="eyebrow">ПЛАНИРОВАНИЕ</div><h1>Новое бронирование</h1><p>Укажите ресурс и удобное время.</p></div></div>
+<form id="bookForm" class="surface form">
+<label>Ресурс<select id="resChoice" required></select></label>
+<div class="cols"><label>Дата<input id="date" type="date" required></label><label>Ваше имя<input id="person" placeholder="Имя сотрудника" required></label></div>
+<div class="cols"><label>Начало<input id="from" type="time" value="09:00" required></label><label>Окончание<input id="to" type="time" value="10:00" required></label></div>
+<label>Комментарий<textarea id="comment" rows="3" placeholder="Кратко укажите цель бронирования"></textarea></label>
+<div class="notice">Система автоматически проверит, не занято ли выбранное время.</div>
+<button class="accent" type="submit">Подтвердить бронирование</button>
+</form>
+</section>
+<section id="bookings" class="page">
+<div class="heading"><div><div class="eyebrow">МОИ ЗАПИСИ</div><h1>Бронирования</h1><p>Все созданные бронирования отображаются ниже.</p></div></div>
+<div class="surface table-scroll"><table><thead><tr><th>Ресурс</th><th>Дата</th><th>Время</th><th>Сотрудник</th><th>Комментарий</th><th></th></tr></thead><tbody id="rows"></tbody></table><div id="noRows" class="blank">Бронирований пока нет.</div></div>
+</section>
+<section id="manage" class="page">
+<div class="heading"><div><div class="eyebrow">СПРАВОЧНИК</div><h1>Управление ресурсами</h1><p>Добавляйте помещения и оборудование организации.</p></div></div>
+<form id="addForm" class="surface form"><h2>Новый ресурс</h2><label>Название<input id="newName" required placeholder="Например, Зал для совещаний"></label><div class="cols"><label>Категория<select id="newType"><option>Помещение</option><option>Оборудование</option><option>Другое</option></select></label><label>Описание<input id="newInfo" placeholder="Краткое описание"></label></div><button class="accent">Добавить в список</button></form>
+<div class="surface resource-table"><h2>Добавленные ресурсы</h2><div id="resourceRows"></div></div>
+</section>
+<footer>РесурсПлан · Учебный проект</footer>
+</main></div><div id="message" role="status"></div><script src="app.js"></script>
+</body></html>
